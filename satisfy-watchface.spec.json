@@ -1,0 +1,226 @@
+{
+  "spec": {
+    "name": "satisfy-watchface",
+    "title": "Satisfy",
+    "version": "1.2.1",
+    "description": "Retro LCD / dot-matrix watch face inspired by the Coros 'Satisfy' design family. Three switchable variants expose different data directions (physical / environment / training) over one shared layout.",
+    "coordinates": {
+      "system": "percent",
+      "origin": "top-left of the screen's usable area",
+      "note": "All x/y/w/h are percentages of screen width/height [0..100]. A 480x480 square reference is assumed; multiply by deviceWidth/100 for pixels."
+    },
+    "device": {
+      "shape": "square-coordinate design canvas; adapters must account for the target display shape and circular safe areas",
+      "orientation": "portrait",
+      "colorDepth": "monochrome aesthetic on any true-color panel (1-bit design)",
+      "firstBuildTarget": {
+        "name": "Amazfit Active Edge (international / Etna)",
+        "screen": "360x360",
+        "shape": "round; square-art corner brackets require circular-safe-area adjustment",
+        "os": "Zepp OS 3.5 / classic watchface runtime apiVersion 1.0.x"
+      }
+    }
+  },
+
+  "palette": {
+    "background": "#C9CAC6",
+    "foreground": "#161616",
+    "domeDots": "#161616",
+    "accentNeedle": "#161616",
+    "note": "Original is passive-matrix gray LCD + black ink. On AMOLED, background and ink may be inverted for dark mode; preserve strong foreground/background contrast."
+  },
+
+  "typefaces": {
+    "clock": {
+      "style": "heavy geometric sans, flat curves, tightly tracked 4-digit HH:MM",
+      "referenceLike": "Archivo Black / Archivo Expanded Bold",
+      "fallbackStyle": "any ultra-bold sans; digits ~15% of screen height"
+    },
+    "data": {
+      "style": "dot-matrix / terminal monospace with slashed zero (0 with diagonal cut)",
+      "referenceLike": "VT323, Otherwhere, or classic LCD bitmaps",
+      "usedFor": ["date row", "battery counter", "data rows", "dome pill value"]
+    }
+  },
+
+  "globalElements": {
+    "cornerBrackets": {
+      "enabled": false,
+      "type": "frame",
+      "description": "Reference-art viewfinder brackets; removed from the Active Edge layout at the user's request"
+    },
+
+    "batteryGauge": {
+      "type": "gauge-arc",
+      "meaning": "battery level dial",
+      "geometry": {
+        "circleCenterX": 50,
+        "circleCenterY": 65,
+        "radius": 54.7,
+        "sweep": "-35deg to +35deg about 12 o'clock (only the top segment is visible)",
+        "strokeDashSegments": {
+          "segmentLength": 7.2,
+          "gap": 2.5,
+          "thick": 1.9,
+          "note": "dashed arc; the right-end segment is omitted where the needle rides"
+        }
+      },
+      "needle": {
+        "type": "thin double-line pointer riding the arc from the inside radius outward",
+        "inner": 52.5,
+        "outer": 59.4,
+        "behavior": "rotates along the arc proportional to battery percentage (IMG_POINTER bound to battery)"
+      },
+      "counter": {
+        "text": "battery percentage, zero-padded 3 digits; no percent sign in the reference",
+        "example": "080",
+        "x": 50,
+        "y": 14,
+        "align": "center",
+        "font": "data",
+        "fontSize": 6.1
+      }
+    },
+
+    "dateRow": {
+      "type": "text",
+      "content": "DDD.DD.MM  (short weekday, dot, 2-digit day, dot, 2-digit month)",
+      "example": "SUN.30.06",
+      "x": 13,
+      "y": 24.4,
+      "align": "left",
+      "font": "data",
+      "fontSize": 4.7
+    },
+
+    "clock": {
+      "type": "text",
+      "content": "HH:MM, colon pulses optional (static colon in reference)",
+      "x": 10.5,
+      "y": 31.1,
+      "w": 49,
+      "h": 14,
+      "align": "left",
+      "font": "clock",
+      "fontSize": 14.4,
+      "timeFormat": "device setting (IMG_TIME); digit sprites generated from the clock font"
+    },
+
+    "brandLabel": {
+      "enabled": false,
+      "content": "SATISFY",
+      "note": "Reference-art wordmark removed from the Active Edge layout at the user's request"
+    },
+
+    "dataRows": {
+      "type": "list",
+      "slotCount": 4,
+      "x": 13,
+      "y": 51.4,
+      "rowHeight": 6.4,
+      "labelAlign": "left (x=13)",
+      "valueAlign": "right (right edge at x=91)",
+      "font": "data",
+      "fontSize": 4.7,
+      "note": "labels uppercase; values right-aligned into one column, units baked at the right edge"
+    },
+
+    "dome": {
+      "type": "halftone-dome",
+      "description": "Lower part of the face is filled with an LCD dot-grid clipped to a huge circle bulging downward",
+      "geometry": {
+        "circleCenterX": 50,
+        "circleCenterY": 20,
+        "radius": 73.3,
+        "clip": "only y > 77.8% renders (flat top edge)",
+        "bottomReach": "~93.3%"
+      },
+      "dotGrid": {
+        "pitch": 1.67,
+        "dotSize": 0.83,
+        "shape": "square dots on square grid"
+      },
+      "pill": {
+        "description": "Textured weather readout near the dome top; the square grid continues with finer dots for legibility instead of a blank cutout",
+        "x": 31.7,
+        "y": 77.2,
+        "w": 29.4,
+        "h": 9.4,
+        "dotSize": "0.28% inside readout versus 0.83% elsewhere; same 1.67% grid pitch",
+        "icon": "variant-defined (see variants[].domePill.icon)",
+        "valueFont": "data",
+        "fontSize": 4.2
+      },
+      "profileCurve": {
+        "description": "decorative thick polyline arcing across the dome like an elevation profile, with a small apex marker; clears below the pill window",
+        "variantsOn": ["physical", "training"],
+        "geometry": "spans x 26.7..73.3, apex y 88.3, endpoints y 91.7; circular-safe coordinates"
+      }
+    }
+  },
+
+  "variants": [
+    {
+      "id": "physical",
+      "name": "Physical Direction",
+      "tagline": "RECOVER WELL TO TRAIN WELL",
+      "dataRows": [
+        { "label": "RUN",        "value": "{distance, km, 1 decimal}KM",   "source": "distance accumulated today in km" },
+        { "label": "HEART RATE", "value": "{heartRate}BPM",                "source": "current heart rate, falling back to the last measurement" },
+        { "label": "RECOVERY",   "value": "{recovery}%",                   "source": "100 - current stress, clamped to 0-100 on Zepp OS; use native readiness on platforms that provide it" },
+        { "label": "KCAL",       "value": "{calories}",                    "source": "calories burned today" }
+      ],
+      "domePill": {
+        "icon": "sun",
+        "value": "{weatherTempC, 1 decimal}",
+        "meaning": "current outside temperature"
+      },
+      "profileCurve": true
+    },
+    {
+      "id": "environment",
+      "name": "Environment Direction",
+      "tagline": "READ THE WORLD BEFORE YOU STEP OUT",
+      "dataRows": [
+        { "label": "TEMPERATURE", "value": "{weatherTempC, 1 decimal}°C", "source": "current weather temperature" },
+        { "label": "RAINFALL",    "value": "{precipChance}%",             "source": "current precipitation probability; render '--' when unavailable" },
+        { "label": "HUMIDITY",    "value": "{humidity}%",                 "source": "current relative humidity; render '--' when unavailable" },
+        { "label": "UV INDEX",    "value": "{uvIndex}",                   "source": "current UV index" }
+      ],
+      "domePill": {
+        "icon": "moon",
+        "value": "{barometricPressureHpa, 1 decimal}",
+        "meaning": "barometric pressure in hPa; the reference example is 830.5, and unavailable data renders '--'"
+      },
+      "profileCurve": false
+    },
+    {
+      "id": "training",
+      "name": "Training Direction",
+      "tagline": "YOUR RUNNING STATE, AT A GLANCE",
+      "dataRows": [
+        { "label": "WEEKLY RUN",    "value": "{weeklyDistance, km, 1 decimal}KM", "source": "distance this week in km" },
+        { "label": "ELEV. GAIN",    "value": "{elevationGain}M",                  "source": "elevation gained this week in meters" },
+        { "label": "RECOVERY",      "value": "{recovery}%",                       "source": "native readiness where available; otherwise 100 - current stress, clamped to 0-100" },
+        { "label": "TRAINING LOAD", "value": "{trainingLoad}",                    "source": "platform training-load score; render '--' when unavailable" }
+      ],
+      "domePill": {
+        "icon": "sun",
+        "value": "{weatherTempC, 1 decimal}",
+        "meaning": "current outside temperature"
+      },
+      "profileCurve": true
+    }
+  ],
+
+  "runtimeBehaviors": {
+    "battery": "the dashed arc is a fixed scale; the needle and three-digit counter track battery 0-100",
+    "updates": "time every minute; heart rate/steps/weather refresh per platform policy",
+    "gracefulDegradation": [
+      "if weather unavailable: dome pill shows '--'",
+      "unavailable metrics render as '--' instead of hiding rows",
+      "battery arc clamps 0-100 with needle at startAngle when 0"
+    ],
+    "aod": "optional: dots + brackets only, with dimmed clock"
+  }
+}

@@ -1,0 +1,17 @@
+# Zepp OS build output
+**/dist/
+
+# Dependencies and local tooling
+**/node_modules/
+*.log
+
+# Backup and temporary files
+*.bak
+*.tmp
+
+# OS and editor metadata
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/

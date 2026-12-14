@@ -1,0 +1,55 @@
+{
+  "configVersion": "v2",
+  "app": {
+    "appId": 28156,
+    "appName": "Satisfy",
+    "appType": "watchface",
+    "version": {
+      "code": 1,
+      "name": "1.0.0"
+    },
+    "icon": "icon.png",
+    "vender": "zeus",
+    "description": "Retro LCD 'Satisfy' watch face"
+  },
+  "permissions": [],
+  "runtime": {
+    "apiVersion": {
+      "compatible": "1.0.0",
+      "target": "1.0.1",
+      "minVersion": "1.0.0"
+    }
+  },
+  "targets": {
+    "360x360-amazfit-active-edge": {
+      "module": {
+        "watchface": {
+          "path": "watchface/index",
+          "main": 1,
+          "editable": 0,
+          "lockscreen": 0,
+          "hightCost": 0
+        }
+      },
+      "platforms": [
+        {
+          "name": "Etna（国内版）",
+          "deviceSource": 8388864,
+          "chip": "APOLLO"
+        },
+        {
+          "name": "Etna（海外版）",
+          "deviceSource": 8388865,
+          "chip": "APOLLO"
+        }
+      ],
+      "designWidth": 360
+    }
+  },
+  "i18n": {
+    "en-US": {
+      "appName": "Satisfy"
+    }
+  },
+  "defaultLanguage": "en-US"
+}
